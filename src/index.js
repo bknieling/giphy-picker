@@ -183,6 +183,10 @@ class App extends Component {
 					loading: false,
 				})
 			}
+			// Giphy-only fix: the loop above only clears `loading` when there is
+			// at least one sticker pack. With no packs (Giphy-only), clear it here
+			// so the picker renders instead of spinning forever.
+			this.setState({loading: false})
 			this.updateFrequentlyUsed()
 		}, error => this.setState({loading: false, error}))
 	}
